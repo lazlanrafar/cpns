@@ -20,6 +20,8 @@ export interface LocalExamSession {
   startedAt: number;
   submittedAt: number | null;
   currentQuestionId: number;
+  /** Exact question IDs drawn for this attempt so refresh keeps identical questions */
+  questionIds?: number[];
   answers: Record<number, AnswerState>;
   result?: ExamResultPayload;
 }
@@ -42,7 +44,6 @@ function writeAll(items: LocalExamSession[]): void {
   try {
     window.localStorage.setItem(SESSIONS_KEY, JSON.stringify(trimmed));
   } catch {
-    // Jika kuota localStorage penuh, buang sesi terlama lalu coba simpan ulang
     try {
       window.localStorage.setItem(SESSIONS_KEY, JSON.stringify(trimmed.slice(0, 10)));
     } catch {
@@ -89,8 +90,23 @@ export function getLocalSession(id: string): LocalExamSession | null {
   return readAll().find((s) => s.id === id) ?? null;
 }
 
-export function createLocalSession(participantName: string, examType: ExamType = 'TWK'): LocalExamSession {
-  const cfg = EXAM_CONFIG[examType] ?? EXAM_CONFIG.TWK;
+/** Collect recently seen question IDs for this examType so the next attempt prioritizes fresh questions */
+export function getRecentQuestionIds(examType: ExamType): number[] {
+  const all = readAll().sort((a, b) => b.startedAt - a.startedAt);
+  const matching = all.filter((s) => s.examType === examType || s.examType === 'FULL').slice(0, 2);
+  const seen = new Set<number>();
+  for (const s of matching) {
+    if (Array.isArray(s.questionIds)) {
+      for (const id of s.questionIds) seen.add(id);
+    } else if (s.result?.questions) {
+      for (const q of s.result.questions) seen.add(q.id);
+    }
+  }
+  return Array.from(seen);
+}
+
+export function createLocalSession(participantName: string, examType: ExamType = 'FULL'): LocalExamSession {
+  const cfg = EXAM_CONFIG[examType] ?? EXAM_CONFIG.FULL;
   const cleanName = participantName.trim().slice(0, 60) || 'Peserta SKD 2027';
   const session: LocalExamSession = {
     id: crypto.randomUUID(),
@@ -100,13 +116,29 @@ export function createLocalSession(participantName: string, examType: ExamType =
     durationSeconds: cfg.durationSeconds,
     startedAt: Date.now(),
     submittedAt: null,
-    currentQuestionId: cfg.firstQuestionId,
+    currentQuestionId: 0,
     answers: {}
   };
 
   const all = readAll();
   writeAll([session, ...all]);
   return session;
+}
+
+export function attachQuestionIds(sessionId: string, questionIds: number[]): void {
+  const all = readAll();
+  const idx = all.findIndex((s) => s.id === sessionId);
+  if (idx < 0) return;
+
+  all[idx] = {
+    ...all[idx],
+    questionIds,
+    currentQuestionId:
+      all[idx].currentQuestionId && questionIds.includes(all[idx].currentQuestionId)
+        ? all[idx].currentQuestionId
+        : (questionIds[0] ?? 1)
+  };
+  writeAll(all);
 }
 
 export function updateLocalSessionAnswer(
@@ -143,6 +175,8 @@ export function updateLocalSessionAnswer(
 export function saveLocalSessionResult(sessionId: string, result: ExamResultPayload): void {
   const all = readAll();
   const idx = all.findIndex((s) => s.id === sessionId);
+  const questionIds = result.questions.map((q) => q.id);
+
   if (idx < 0) {
     const newEntry: LocalExamSession = {
       id: result.session.id,
@@ -153,6 +187,7 @@ export function saveLocalSessionResult(sessionId: string, result: ExamResultPayl
       startedAt: result.session.startedAt,
       submittedAt: result.session.submittedAt,
       currentQuestionId: result.session.currentQuestionId,
+      questionIds,
       answers: {},
       result
     };
@@ -164,6 +199,7 @@ export function saveLocalSessionResult(sessionId: string, result: ExamResultPayl
     ...all[idx],
     status: 'submitted',
     submittedAt: result.session.submittedAt,
+    questionIds,
     result
   };
   writeAll(all);

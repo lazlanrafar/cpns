@@ -94,7 +94,7 @@
     </div>
 
     <div class="topbar-right">
-      <span class="topbar-info mono">TWK 25m · TIU 40m · TKP 35m</span>
+      <span class="topbar-info mono">Bank 330 Soal · 100 Menit</span>
       <button
         type="button"
         class="meme-toggle {memeStore.enabled ? 'on' : ''}"
@@ -113,11 +113,10 @@
   <section class="intro">
     <h1>Latihan SKD CPNS 2027</h1>
     <p class="lead">
-      Tiap tes dipisah agar lebih fokus. Acuan soal mengikuti kisi-kisi BKN 2024 (Sang Tutor, Al
-      Faiz, Viracun). Total durasi resmi CAT BKN adalah <strong>100 menit</strong> untuk 110 soal
-      gabungan — di sini dibagi proporsional: <strong>TWK 25 menit</strong>,
-      <strong>TIU 40 menit</strong>, dan <strong>TKP 35 menit</strong>. Kunci jawaban baru dibuka
-      setelah selesai.
+      Pilih <strong>Simulasi Penuh 110 soal (100 menit)</strong> seperti CAT BKN asli atau latihan
+      terpisah per tes. Setiap kali mulai, soal diacak baru dari <strong>bank 330 soal</strong>
+      sesuai kisi-kisi BKN 2024 (Sang Tutor, Al Faiz, Viracun). Kunci jawaban baru dibuka setelah
+      selesai.
     </p>
 
     <div class="card participant-bar">
@@ -146,11 +145,47 @@
     {/if}
   </section>
 
+  <!-- Mode Simulasi Penuh (TWK + TIU + TKP Sekaligus) -->
+  <section class="block">
+    <div class="block-head">
+      <h2>Simulasi Penuh CAT BKN</h2>
+      <span class="muted">Gabungan TWK + TIU + TKP tanpa dipisah · Soal diacak baru setiap percobaan</span>
+    </div>
+
+    <article class="card full-exam-card">
+      <div class="fec-left">
+        <div class="fec-tags">
+          <span class="tag tag-dark">Mode Resmi CAT BKN</span>
+          <span class="mono fec-pill">110 Soal · 100 Menit</span>
+        </div>
+        <h3>Tes Sekaligus: TWK (1–30) → TIU (31–65) → TKP (66–110)</h3>
+        <p class="fec-desc">
+          Simulasi utuh dengan 100 menit non-stop dan navigasi bebas lintas subtes. Ambang batas
+          kelulusan: <strong>TWK ≥ 65</strong>, <strong>TIU ≥ 80</strong>, dan
+          <strong>TKP ≥ 166</strong> (total skor maksimal 550).
+        </p>
+      </div>
+      <div class="fec-right">
+        <button
+          type="button"
+          class="btn btn-accent full-cta"
+          disabled={startingType !== null}
+          onclick={() => startExam('FULL')}
+        >
+          {startingType === 'FULL'
+            ? 'Mengacak 110 soal baru...'
+            : 'Mulai Simulasi Penuh (100 Menit)'}
+        </button>
+        <span class="fec-note">Soal otomatis berbeda dari percobaan sebelumnya</span>
+      </div>
+    </article>
+  </section>
+
   <!-- 3 Kartu Ujian Terpisah -->
   <section class="block">
     <div class="block-head">
-      <h2>Pilih Tes</h2>
-      <span class="muted">Urutan standar BKN: TWK → TIU → TKP</span>
+      <h2>Atau Latihan Terpisah per Tes</h2>
+      <span class="muted">Alokasi waktu ideal: TWK 25m → TIU 40m → TKP 35m (diacak dari bank 330 soal)</span>
     </div>
 
     <div class="exam-grid">
@@ -457,6 +492,73 @@
     color: var(--ink-soft);
   }
 
+  .full-exam-card {
+    padding: 22px 24px;
+    border-color: var(--accent);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .fec-left {
+    flex: 1;
+    min-width: 280px;
+  }
+
+  .fec-tags {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+
+  .fec-pill {
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--accent);
+  }
+
+  .full-exam-card h3 {
+    margin: 0 0 6px;
+    font-size: 1.08rem;
+  }
+
+  .fec-desc {
+    margin: 0;
+    font-size: 0.87rem;
+    color: var(--ink-muted);
+    max-width: 620px;
+  }
+
+  .fec-desc strong {
+    color: var(--ink);
+  }
+
+  .fec-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    min-width: 240px;
+  }
+
+  .full-cta {
+    width: 100%;
+    padding: 12px 18px;
+  }
+
+  .fec-note {
+    font-size: 0.76rem;
+    color: var(--ink-soft);
+  }
+
   .exam-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -610,6 +712,11 @@
     .pb-steps {
       flex-wrap: wrap;
       gap: 10px 14px;
+    }
+
+    .fec-right {
+      width: 100%;
+      align-items: stretch;
     }
 
     .exam-grid {

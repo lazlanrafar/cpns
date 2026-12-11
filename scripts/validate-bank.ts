@@ -11,24 +11,29 @@ function assert(cond: boolean, msg: string) {
   }
 }
 
-assert(ALL_QUESTIONS.length === 110, `Expected 110 questions, got ${ALL_QUESTIONS.length}`);
+assert(ALL_QUESTIONS.length === 330, `Expected 330 questions, got ${ALL_QUESTIONS.length}`);
 
-const counts: Record<Section, number> = { TKP: 0, TIU: 0, TWK: 0 };
+const counts: Record<Section, number> = { TWK: 0, TIU: 0, TKP: 0 };
+const subtopicCounts: Record<string, number> = {};
 const keyDist: Record<Section, Record<OptionKey, number>> = {
-  TKP: { A: 0, B: 0, C: 0, D: 0, E: 0 },
+  TWK: { A: 0, B: 0, C: 0, D: 0, E: 0 },
   TIU: { A: 0, B: 0, C: 0, D: 0, E: 0 },
-  TWK: { A: 0, B: 0, C: 0, D: 0, E: 0 }
+  TKP: { A: 0, B: 0, C: 0, D: 0, E: 0 }
 };
+
+const seenIds = new Set<number>();
+let svgCount = 0;
 
 ALL_QUESTIONS.forEach((q, idx) => {
   const expectedId = idx + 1;
   assert(q.id === expectedId, `Question at index ${idx} has id ${q.id}, expected ${expectedId}`);
-
-  if (q.id <= 45) assert(q.section === 'TKP', `Q${q.id} must be TKP`);
-  else if (q.id <= 80) assert(q.section === 'TIU', `Q${q.id} must be TIU`);
-  else assert(q.section === 'TWK', `Q${q.id} must be TWK`);
+  assert(!seenIds.has(q.id), `Duplicate ID ${q.id}`);
+  seenIds.add(q.id);
 
   counts[q.section]++;
+  const stKey = `${q.section}::${q.subtopic}`;
+  subtopicCounts[stKey] = (subtopicCounts[stKey] ?? 0) + 1;
+
   assert(KEYS.includes(q.answer), `Q${q.id} invalid answer ${q.answer}`);
   keyDist[q.section][q.answer]++;
 
@@ -55,19 +60,22 @@ ALL_QUESTIONS.forEach((q, idx) => {
   }
 
   if (q.svg) {
+    svgCount++;
     assert(q.svg.includes('<svg') && q.svg.includes('</svg>'), `Q${q.id} invalid SVG`);
   }
 });
 
-assert(counts.TKP === 45, `Expected 45 TKP, got ${counts.TKP}`);
-assert(counts.TIU === 35, `Expected 35 TIU, got ${counts.TIU}`);
-assert(counts.TWK === 30, `Expected 30 TWK, got ${counts.TWK}`);
+assert(counts.TWK === 90, `Expected 90 TWK, got ${counts.TWK}`);
+assert(counts.TIU === 105, `Expected 105 TIU, got ${counts.TIU}`);
+assert(counts.TKP === 135, `Expected 135 TKP, got ${counts.TKP}`);
+assert(svgCount === 27, `Expected 27 Figural SVG questions, got ${svgCount}`);
 
-console.log('Counts:', counts);
+console.log('Counts:', counts, '| SVG Figural:', svgCount);
 console.log('Answer key distribution:', keyDist);
+console.log('Subtopic counts:', subtopicCounts);
 
 if (errors > 0) {
   console.error(`Validation failed with ${errors} errors.`);
   process.exit(1);
 }
-console.log('ALL 110 QUESTIONS VALIDATED SUCCESSFULLY.');
+console.log('ALL 330 QUESTIONS VALIDATED SUCCESSFULLY.');

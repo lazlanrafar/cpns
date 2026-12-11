@@ -3,7 +3,7 @@
   import MemeWidget from '$lib/components/MemeWidget.svelte';
   import { memeStore } from '$lib/meme.svelte';
   import { createLocalSession } from '$lib/storage';
-  import { EXAM_CONFIG, type ExamResultPayload, type OptionKey, type Section } from '$lib/types';
+  import { EXAM_CONFIG, type ExamResultPayload, type ExamType, type OptionKey, type Section } from '$lib/types';
 
   let { result }: { result: ExamResultPayload } = $props();
 
@@ -11,7 +11,7 @@
   let filter = $state<ReviewFilter>('ALL');
   let activeReviewId = $state<number>(0);
   let showAllList = $state(false);
-  let startingNext = $state<Section | null>(null);
+  let startingNext = $state<ExamType | null>(null);
 
   const OPTIONS: OptionKey[] = ['A', 'B', 'C', 'D', 'E'];
   const examConfig = $derived(EXAM_CONFIG[result.session.examType]);
@@ -56,11 +56,11 @@
     if (target) activeReviewId = target.id;
   }
 
-  async function startOtherExam(sec: Section) {
+  async function startOtherExam(nextType: ExamType) {
     if (startingNext) return;
-    startingNext = sec;
+    startingNext = nextType;
     try {
-      const next = createLocalSession(result.session.participantName, sec);
+      const next = createLocalSession(result.session.participantName, nextType);
       await goto(`/simulasi/${next.id}`);
     } finally {
       startingNext = null;
@@ -385,13 +385,25 @@
     {/if}
   </section>
 
-  {#if isSingleExam}
-    <section class="card next-exam-card">
-      <div>
-        <h2>Lanjut ke Tes Lainnya</h2>
-        <p class="muted">Coba subtes SKD lainnya untuk melengkapi latihan Anda.</p>
-      </div>
-      <div class="next-actions">
+  <section class="card next-exam-card">
+    <div>
+      <h2>{isSingleExam ? 'Lanjut ke Tes Lainnya atau Coba Ulang' : 'Coba Simulasi Penuh Lagi (Soal Baru Acak)'}</h2>
+      <p class="muted">
+        {isSingleExam
+          ? 'Setiap percobaan baru mengacak soal berbeda dari bank 330 soal.'
+          : 'Mulai ulang untuk mendapatkan paket 110 soal baru yang diacak dari bank 330 soal.'}
+      </p>
+    </div>
+    <div class="next-actions">
+      {#if isSingleExam}
+        <button
+          type="button"
+          class="btn btn-secondary"
+          disabled={startingNext !== null}
+          onclick={() => startOtherExam(result.session.examType)}
+        >
+          {startingNext === result.session.examType ? 'Mengacak...' : `Ulangi ${examConfig.shortTitle} (Soal Baru)`}
+        </button>
         {#each otherSections as sec (sec)}
           {@const cfg = EXAM_CONFIG[sec]}
           <button
@@ -403,9 +415,19 @@
             {startingNext === sec ? 'Menyiapkan...' : `Mulai ${cfg.shortTitle} (${cfg.durationMinutes} mnt)`}
           </button>
         {/each}
-      </div>
-    </section>
-  {/if}
+      {:else}
+        <button
+          type="button"
+          class="btn btn-accent"
+          disabled={startingNext !== null}
+          onclick={() => startOtherExam('FULL')}
+        >
+          {startingNext === 'FULL' ? 'Mengacak 110 soal baru...' : 'Simulasi Penuh Lagi (110 Soal Baru)'}
+        </button>
+        <a class="btn btn-secondary" href="/">Kembali ke Beranda</a>
+      {/if}
+    </div>
+  </section>
 </main>
 
 <MemeWidget

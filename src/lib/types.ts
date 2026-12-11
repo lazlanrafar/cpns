@@ -106,21 +106,22 @@ export interface ExamResultPayload {
 }
 
 export const PASSING_GRADES = {
-  TKP: 166,
+  TWK: 65,
   TIU: 80,
-  TWK: 65
+  TKP: 166
 } as const;
 
 export const MAX_SCORES = {
-  TKP: 225,
-  TIU: 175,
   TWK: 150,
+  TIU: 175,
+  TKP: 225,
   FULL: 550
 } as const;
 
 /**
- * Acuan resmi CAT BKN (KepmenPANRB 321/2024): total 100 menit untuk 110 soal gabungan.
- * Saat dipisah per tes, durasi mengikuti rekomendasi alokasi ideal tutor SKD (35 + 40 + 25 = 100 menit).
+ * Acuan resmi CAT BKN (KepmenPANRB 321/2024):
+ * - Simulasi Penuh: 110 soal (TWK 30 -> TIU 35 -> TKP 45), 100 menit.
+ * - Ujian Terpisah: alokasi waktu ideal (TWK 25 mnt, TIU 40 mnt, TKP 35 mnt = 100 menit).
  */
 export const EXAM_CONFIG: Record<
   ExamType,
@@ -137,17 +138,17 @@ export const EXAM_CONFIG: Record<
     sections: Section[];
   }
 > = {
-  TKP: {
-    type: 'TKP',
-    title: 'Tes Karakteristik Pribadi (TKP)',
-    shortTitle: 'Ujian TKP',
-    questionCount: 45,
-    durationMinutes: 35,
-    durationSeconds: 35 * 60,
-    maxScore: MAX_SCORES.TKP,
-    passingGrade: PASSING_GRADES.TKP,
-    firstQuestionId: 1,
-    sections: ['TKP']
+  TWK: {
+    type: 'TWK',
+    title: 'Tes Wawasan Kebangsaan (TWK)',
+    shortTitle: 'Ujian TWK',
+    questionCount: 30,
+    durationMinutes: 25,
+    durationSeconds: 25 * 60,
+    maxScore: MAX_SCORES.TWK,
+    passingGrade: PASSING_GRADES.TWK,
+    firstQuestionId: 81,
+    sections: ['TWK']
   },
   TIU: {
     type: 'TIU',
@@ -161,28 +162,28 @@ export const EXAM_CONFIG: Record<
     firstQuestionId: 46,
     sections: ['TIU']
   },
-  TWK: {
-    type: 'TWK',
-    title: 'Tes Wawasan Kebangsaan (TWK)',
-    shortTitle: 'Ujian TWK',
-    questionCount: 30,
-    durationMinutes: 25,
-    durationSeconds: 25 * 60,
-    maxScore: MAX_SCORES.TWK,
-    passingGrade: PASSING_GRADES.TWK,
-    firstQuestionId: 81,
-    sections: ['TWK']
+  TKP: {
+    type: 'TKP',
+    title: 'Tes Karakteristik Pribadi (TKP)',
+    shortTitle: 'Ujian TKP',
+    questionCount: 45,
+    durationMinutes: 35,
+    durationSeconds: 35 * 60,
+    maxScore: MAX_SCORES.TKP,
+    passingGrade: PASSING_GRADES.TKP,
+    firstQuestionId: 1,
+    sections: ['TKP']
   },
   FULL: {
     type: 'FULL',
-    title: 'Simulasi Lengkap SKD (TKP + TIU + TWK)',
-    shortTitle: 'Paket Lengkap',
+    title: 'Simulasi Penuh SKD (TWK + TIU + TKP)',
+    shortTitle: 'Simulasi Penuh',
     questionCount: 110,
     durationMinutes: 100,
     durationSeconds: 100 * 60,
     maxScore: MAX_SCORES.FULL,
     passingGrade: null,
-    firstQuestionId: 1,
-    sections: ['TKP', 'TIU', 'TWK']
+    firstQuestionId: 81,
+    sections: ['TWK', 'TIU', 'TKP']
   }
 };

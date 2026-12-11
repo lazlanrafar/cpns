@@ -5,7 +5,9 @@
   import ResultView from '$lib/components/ResultView.svelte';
   import { memeStore, type MemeMood } from '$lib/meme.svelte';
   import {
+    attachQuestionIds,
     getLocalSession,
+    getRecentQuestionIds,
     saveLocalSessionResult,
     updateLocalSessionAnswer,
     type LocalExamSession
@@ -130,16 +132,45 @@
     }
 
     try {
-      const res = await fetch(`/api/questions?examType=${encodeURIComponent(stored.examType)}`);
+      const payload =
+        Array.isArray(stored.questionIds) && stored.questionIds.length > 0
+          ? { examType: stored.examType, questionIds: stored.questionIds }
+          : { examType: stored.examType, excludeIds: getRecentQuestionIds(stored.examType) };
+
+      const res = await fetch('/api/questions', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
       const json = await res.json();
-      if (!res.ok || !Array.isArray(json.questions)) {
+      if (!res.ok || !Array.isArray(json.questions) || json.questions.length === 0) {
         loadError = 'Gagal memuat daftar soal dari server.';
         loadState = 'error';
         return;
       }
+
+      const drawnIds: number[] = Array.isArray(json.questionIds)
+        ? json.questionIds
+        : json.questions.map((q: PublicQuestion) => q.id);
+
+      if (!stored.questionIds || stored.questionIds.length === 0) {
+        attachQuestionIds(stored.id, drawnIds);
+        localSession = {
+          ...stored,
+          questionIds: drawnIds,
+          currentQuestionId: drawnIds[0]
+        };
+      }
+
       questions = json.questions;
+      const validCurr =
+        stored.currentQuestionId && questions.some((q) => q.id === stored.currentQuestionId)
+          ? stored.currentQuestionId
+          : questions[0].id;
+      currentId = validCurr;
+
       if (stored.examType === 'FULL') {
-        const startQ = questions.find((q) => q.id === stored.currentQuestionId);
+        const startQ = questions.find((q) => q.id === validCurr);
         sheetTab = startQ ? startQ.section : 'TWK';
       } else {
         sheetTab = 'ALL';
@@ -226,6 +257,7 @@
           participantName: targetSession.participantName,
           startedAt: targetSession.startedAt,
           submittedAt: Date.now(),
+          questionIds: targetSession.questionIds,
           answers: targetAnswers
         })
       });
