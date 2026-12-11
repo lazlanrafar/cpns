@@ -1,6 +1,7 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
   import MemeWidget from '$lib/components/MemeWidget.svelte';
+  import QuestionPrompt from '$lib/components/QuestionPrompt.svelte';
   import { memeStore } from '$lib/meme.svelte';
   import { createLocalSession } from '$lib/storage';
   import { EXAM_CONFIG, type ExamResultPayload, type ExamType, type OptionKey, type Section } from '$lib/types';
@@ -279,7 +280,7 @@
           </span>
         </div>
 
-        <p class="q-text">{activeQuestion.question}</p>
+        <QuestionPrompt question={activeQuestion.question} subtopic={activeQuestion.subtopic} />
 
         {#if activeQuestion.svg}
           <div class="svg-box">{@html activeQuestion.svg}</div>
@@ -351,7 +352,7 @@
                 +{q.earnedScore}/5 (Anda: {q.selectedOption ?? 'Kosong'} · Kunci: {q.answer})
               </span>
             </div>
-            <p class="q-text">{q.question}</p>
+            <QuestionPrompt question={q.question} subtopic={q.subtopic} />
             {#if q.svg}
               <div class="svg-box">{@html q.svg}</div>
             {/if}
@@ -827,13 +828,6 @@
     align-items: center;
     gap: 8px;
     flex-wrap: wrap;
-  }
-
-  .q-text {
-    white-space: pre-line;
-    font-size: 0.98rem;
-    line-height: 1.65;
-    margin: 0 0 14px;
   }
 
   .opt-review-list {

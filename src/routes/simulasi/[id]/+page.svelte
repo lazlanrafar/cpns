@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import { page } from '$app/state';
   import MemeWidget from '$lib/components/MemeWidget.svelte';
+  import QuestionPrompt from '$lib/components/QuestionPrompt.svelte';
   import ResultView from '$lib/components/ResultView.svelte';
   import { memeStore, type MemeMood } from '$lib/meme.svelte';
   import {
@@ -401,7 +402,7 @@
       </div>
 
       <div class="q-body">
-        <p class="q-prompt">{currentQuestion.question}</p>
+        <QuestionPrompt question={currentQuestion.question} subtopic={currentQuestion.subtopic} />
 
         {#if currentQuestion.svg}
           <div class="svg-box">{@html currentQuestion.svg}</div>
@@ -410,6 +411,7 @@
         <div class="options-list" role="radiogroup" aria-label={`Pilihan soal ${currentQuestion.displayNumber}`}>
           {#each OPTIONS as key (key)}
             {@const isSelected = currentAnswer.selectedOption === key}
+            {@const isShortMath = currentQuestion.subtopic.startsWith('Numerik') && currentQuestion.options[key].length <= 24}
             <button
               type="button"
               role="radio"
@@ -418,7 +420,7 @@
               onclick={() => chooseOption(key)}
             >
               <span class="opt-key mono">{key}</span>
-              <span class="opt-text">{currentQuestion.options[key]}</span>
+              <span class="opt-text {isShortMath ? 'mono opt-math' : ''}">{currentQuestion.options[key]}</span>
             </button>
           {/each}
         </div>
@@ -794,11 +796,9 @@
     padding: 20px 0 16px;
   }
 
-  .q-prompt {
-    margin: 0 0 20px;
-    font-size: 1.02rem;
-    line-height: 1.68;
-    white-space: pre-line;
+  .opt-math {
+    font-size: 0.98rem;
+    font-weight: 500;
   }
 
   .options-list {
