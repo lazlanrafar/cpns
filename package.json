@@ -1,0 +1,23 @@
+{
+  "name": "simulasi-cpns-skd-2027",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "validate": "bun scripts/validate-bank.ts"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-vercel": "^5.6.3",
+    "@sveltejs/kit": "^2.20.0",
+    "@sveltejs/vite-plugin-svelte": "^5.0.3",
+    "@types/bun": "latest",
+    "svelte": "^5.25.0",
+    "svelte-check": "^4.1.6",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0"
+  }
+}
