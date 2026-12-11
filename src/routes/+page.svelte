@@ -94,7 +94,7 @@
     </div>
 
     <div class="topbar-right">
-      <span class="topbar-info mono">Bank 330 Soal · 100 Menit</span>
+      <span class="topbar-info mono">Total 330 Soal · Soal Acak</span>
       <button
         type="button"
         class="meme-toggle {memeStore.enabled ? 'on' : ''}"
@@ -113,11 +113,25 @@
   <section class="intro">
     <h1>Latihan SKD CPNS 2027</h1>
     <p class="lead">
-      Pilih <strong>Simulasi Penuh 110 soal (100 menit)</strong> seperti CAT BKN asli atau latihan
-      terpisah per tes. Setiap kali mulai, soal diacak baru dari <strong>bank 330 soal</strong>
-      sesuai kisi-kisi BKN 2024 (Sang Tutor, Al Faiz, Viracun). Kunci jawaban baru dibuka setelah
-      selesai.
+      Tersedia <strong>total 330 soal</strong> (90 TWK, 105 TIU, 135 TKP) mengacu kisi-kisi BKN
+      2024 (Sang Tutor, Al Faiz, Viracun). Pilih <strong>Simulasi Penuh 110 soal</strong> atau
+      latihan terpisah per tes — kunci jawaban baru dibuka setelah selesai.
     </p>
+
+    <div class="card trust-strip">
+      <div class="ts-item">
+        <strong>Total 330 Soal Tersedia</strong>
+        <span>90 TWK · 105 TIU (27 figural) · 135 TKP, setara 3 paket ujian penuh.</span>
+      </div>
+      <div class="ts-item">
+        <strong>Soal Muncul Acak Setiap Tes</strong>
+        <span>Setiap percobaan baru otomatis mengacak soal dan mendahulukan soal yang belum pernah keluar.</span>
+      </div>
+      <div class="ts-item">
+        <strong>Data Anda Aman &amp; Privat</strong>
+        <span>Nama, jawaban, dan nilai hanya tersimpan di <code>localStorage</code> browser Anda sendiri — tidak disimpan di server dan tidak tercampur dengan pengguna lain.</span>
+      </div>
+    </div>
 
     <div class="card participant-bar">
       <div class="pb-input-wrap">
@@ -156,7 +170,7 @@
       <div class="fec-left">
         <div class="fec-tags">
           <span class="tag tag-dark">Mode Resmi CAT BKN</span>
-          <span class="mono fec-pill">110 Soal · 100 Menit</span>
+          <span class="mono fec-pill">110 Soal Acak (dari 330) · 100 Menit</span>
         </div>
         <h3>Tes Sekaligus: TWK (1–30) → TIU (31–65) → TKP (66–110)</h3>
         <p class="fec-desc">
@@ -202,8 +216,8 @@
 
           <dl class="ec-specs">
             <div>
-              <dt>Soal</dt>
-              <dd class="mono">{cfg.questionCount}</dd>
+              <dt>Soal per Tes</dt>
+              <dd class="mono">{cfg.questionCount} <span class="pool-sub">/ {cfg.questionCount * 3} acak</span></dd>
             </div>
             <div>
               <dt>Batas Lulus</dt>
@@ -372,6 +386,51 @@
 
   .lead strong {
     color: var(--ink);
+  }
+
+  .trust-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    overflow: hidden;
+  }
+
+  .ts-item {
+    padding: 13px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    border-right: 1px solid var(--border);
+  }
+
+  .ts-item:last-child {
+    border-right: none;
+  }
+
+  .ts-item strong {
+    font-size: 0.84rem;
+    color: var(--ink);
+  }
+
+  .ts-item span {
+    font-size: 0.79rem;
+    color: var(--ink-muted);
+    line-height: 1.45;
+  }
+
+  .ts-item code {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.74rem;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    padding: 0 4px;
+    border-radius: 3px;
+    color: var(--ink);
+  }
+
+  .pool-sub {
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: var(--ink-soft);
   }
 
   .participant-bar {
@@ -693,6 +752,19 @@
   }
 
   @media (max-width: 860px) {
+    .trust-strip {
+      grid-template-columns: 1fr;
+    }
+
+    .ts-item {
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ts-item:last-child {
+      border-bottom: none;
+    }
+
     .participant-bar {
       flex-direction: column;
       align-items: stretch;
