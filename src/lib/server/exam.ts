@@ -372,13 +372,13 @@ function buildTutorEvaluation(
 
   let timeFeedback = '';
   if (blankCount > 0) {
-    timeFeedback = `Masih ada ${blankCount} soal yang belum diisi. Pada ujian CPNS tidak ada pengurangan nilai untuk jawaban salah — pastikan semua soal terisi penuh sebelum waktu habis.`;
+    timeFeedback = `Masih ada ${blankCount} soal kosong. Di ujian CPNS jawaban salah tidak mengurangi nilai, jadi isi semua nomor sebelum waktu habis.`;
   } else if (timeUsedSeconds < session.durationSeconds * 0.35) {
-    timeFeedback = `Pengerjaan sangat cepat (${Math.round(timeUsedSeconds / 60)} dari ${cfg.durationMinutes} menit, rata-rata ${avgSecondsPerQuestion} detik/soal). Pastikan tetap teliti membaca kata kunci soal agar tidak terkecoh.`;
+    timeFeedback = `Selesai cukup cepat (${Math.round(timeUsedSeconds / 60)} dari ${cfg.durationMinutes} menit, rata-rata ${avgSecondsPerQuestion} detik per soal). Tetap baca kata kunci dengan teliti supaya tidak salah tangkap.`;
   } else if (timeUsedSeconds <= session.durationSeconds * 0.92) {
-    timeFeedback = `Pembagian waktu sangat baik (${Math.round(timeUsedSeconds / 60)} dari ${cfg.durationMinutes} menit, rata-rata ${avgSecondsPerQuestion} detik/soal). Ritme ini ideal untuk menghadapi ujian CAT BKN 100 menit.`;
+    timeFeedback = `Tempo pengerjaan sudah pas (${Math.round(timeUsedSeconds / 60)} dari ${cfg.durationMinutes} menit, rata-rata ${avgSecondsPerQuestion} detik per soal). Pola ini cocok dipertahankan saat ujian CAT 100 menit.`;
   } else {
-    timeFeedback = `Waktu pengerjaan mendekati batas ${cfg.durationMinutes} menit. Latih mempercepat baca soal yang panjang dan gunakan tombol Ragu-ragu agar tidak tertahan di satu nomor.`;
+    timeFeedback = `Waktu hampir habis mendekati batas ${cfg.durationMinutes} menit. Latih baca cepat untuk soal panjang dan pakai tombol Ragu-ragu kalau satu nomor mulai menyita waktu.`;
   }
 
   const sorted = [...subtopics].sort((a, b) => b.percentage - a.percentage);
@@ -392,11 +392,11 @@ function buildTutorEvaluation(
     const twk = sections.TWK;
     if (!twk.passed) {
       recommendations.push(
-        `TWK (${twk.earnedScore}/150, batas lulus ${PASSING_GRADES.TWK}): Soal BKN terbaru mengutamakan penalaran studi kasus. Pelajari beda Nasionalisme vs Chauvinisme, 9 Nilai Integritas KPK, 5 Nilai Bela Negara, Pasal UUD kontekstual, dan EYD V (gaya Sang Tutor & Viracun).`
+        `TWK (${twk.earnedScore}/150, batas lulus ${PASSING_GRADES.TWK}): Soal BKN terbaru lebih banyak memakai studi kasus. Perkuat beda nasionalisme dan chauvinisme, 9 nilai integritas KPK, 5 nilai bela negara, pasal UUD kontekstual, dan aturan EYD V.`
       );
     } else if (twk.earnedScore < 105) {
       recommendations.push(
-        `TWK sudah lulus (${twk.earnedScore}). Asah penalaran pengamalan Sila 2 vs Sila 5, kalimat efektif, dan gagasan utama paragraf untuk mencapai skor aman ≥105.`
+        `TWK sudah lewat batas lulus (${twk.earnedScore}). Perdalam penerapan Sila 2 vs Sila 5, kalimat efektif, dan gagasan utama paragraf supaya skor aman di atas 105.`
       );
     }
   }
@@ -405,11 +405,11 @@ function buildTutorEvaluation(
     const tiu = sections.TIU;
     if (!tiu.passed) {
       recommendations.push(
-        `TIU (${tiu.earnedScore}/175, batas lulus ${PASSING_GRADES.TIU}): Kuasai dulu penyumbang skor cepat ala Privat Al Faiz — Deret Angka, Pola Gambar (Figural), Silogisme dasar, dan pecahan istimewa (12,5%–87,5%).`
+        `TIU (${tiu.earnedScore}/175, batas lulus ${PASSING_GRADES.TIU}): Kejar dulu tipe soal yang cepat dikerjakan seperti deret angka, pola gambar, silogisme dasar, dan pecahan istimewa (12,5% sampai 87,5%).`
       );
     } else if (tiu.earnedScore < 120) {
       recommendations.push(
-        `TIU sudah lulus (${tiu.earnedScore}). Naikkan skor ke 125+ dengan melatih Analogi Kalimat, Perbandingan Berbalik Nilai, dan soal cerita kecepatan/diskon.`
+        `TIU sudah lewat batas lulus (${tiu.earnedScore}). Dorong skor ke 125+ dengan melatih analogi kalimat, perbandingan berbalik nilai, serta soal cerita kecepatan dan diskon.`
       );
     }
   }
@@ -418,38 +418,38 @@ function buildTutorEvaluation(
     const tkp = sections.TKP;
     if (!tkp.passed) {
       recommendations.push(
-        `TKP (${tkp.earnedScore}/225, batas lulus ${PASSING_GRADES.TKP}): Fokus kenali kata kunci tiap aspek (Pelayanan = solutif & patuh aturan; TIK = aman & mau belajar; Anti Radikalisme = dialog & lapor resmi). Hindari memilih sikap pasif atau sepihak.`
+        `TKP (${tkp.earnedScore}/225, batas lulus ${PASSING_GRADES.TKP}): Biasakan menangkap inti tiap aspek. Pelayanan mengutamakan solusi sesuai aturan, TIK mengutamakan keamanan data dan kemauan belajar, sedangkan anti radikalisme mengutamakan dialog dan jalur resmi. Hindari pilihan yang pasif atau sepihak.`
       );
     } else if (tkp.earnedScore < 195) {
       recommendations.push(
-        `TKP sudah lulus batas minimal (${tkp.earnedScore}). Untuk aman bersaing di peringkat formasi, targetkan ≥195 poin dengan membedakan jawaban poin 5 (berdampak positif ke tim/publik) dari poin 4.`
+        `TKP sudah lewat ambang batas (${tkp.earnedScore}). Agar aman di pemeringkatan formasi, bidik skor 195 ke atas dengan membedakan jawaban poin 5 yang berdampak bagi tim atau masyarakat dari poin 4.`
       );
     }
   }
 
   const weakNames = weaknesses.map((w) => `${w.section} · ${w.subtopic} (${w.percentage}%)`).join(', ');
   recommendations.push(
-    `Materi prioritas untuk dipelajari ulang: ${weakNames}. Klik tombol "Perlu Dipelajari" di bagian pembahasan di bawah untuk membaca penjelasan dan tips cepatnya.`
+    `Materi yang perlu diulang: ${weakNames}. Buka filter "Perlu Dipelajari" di bawah untuk melihat pembahasan dan trik singkatnya.`
   );
 
   let headline = '';
   if (session.examType === 'FULL') {
     const failedSecs = includedSections.filter((s) => !sections[s]?.passed);
     if (allPassed && total >= 420) {
-      headline = `Luar biasa! Anda lulus ambang batas semua subtes dengan skor kompetitif ${total}/${maxTotal} — kuat untuk bersaing di perankingan SKB.`;
+      headline = `Semua subtes lulus ambang batas dengan total ${total}/${maxTotal}. Skor ini sudah kuat untuk bersaing menuju tahap SKB.`;
     } else if (allPassed) {
-      headline = `Selamat! Anda lulus nilai minimal semua subtes (${total}/${maxTotal}). Tingkatkan skor menuju ≥410 agar makin aman di perankingan formasi.`;
+      headline = `Semua subtes lulus nilai minimal dengan total ${total}/${maxTotal}. Coba kejar skor di atas 410 agar posisi pemeringkatan formasi lebih aman.`;
     } else {
-      headline = `Belum lulus ambang batas pada subtes: ${failedSecs.join(', ')} (Total ${total}/${maxTotal}). Pelajari pembahasan di bawah lalu coba lagi dengan paket soal baru.`;
+      headline = `Belum lulus ambang batas pada ${failedSecs.join(', ')} (total ${total}/${maxTotal}). Cek pembahasannya di bawah, lalu coba lagi dengan paket soal baru.`;
     }
   } else {
     const sec = sections[session.examType]!;
     if (sec.passed && sec.earnedScore >= Math.round(sec.maxScore * 0.82)) {
-      headline = `Hasil sangat kuat pada ${cfg.title}! Nilai ${sec.earnedScore}/${sec.maxScore} (batas lulus ${sec.passingGrade}) — siap bersaing di peringkat atas.`;
+      headline = `Nilai ${cfg.title} sangat kuat: ${sec.earnedScore}/${sec.maxScore} (batas lulus ${sec.passingGrade}). Posisi ini sudah siap bersaing di papan atas.`;
     } else if (sec.passed) {
-      headline = `Selamat! Anda lulus nilai minimal ${cfg.title} dengan skor ${sec.earnedScore}/${sec.maxScore} (batas lulus ${sec.passingGrade}).`;
+      headline = `Lulus nilai minimal ${cfg.title} dengan skor ${sec.earnedScore}/${sec.maxScore} (batas lulus ${sec.passingGrade}).`;
     } else {
-      headline = `Nilai ${cfg.title} Anda (${sec.earnedScore}/${sec.maxScore}) masih kurang ${sec.passingGrade - sec.earnedScore} poin dari batas lulus (${sec.passingGrade}). Pelajari pembahasannya lalu coba ulang.`;
+      headline = `Nilai ${cfg.title} (${sec.earnedScore}/${sec.maxScore}) masih kurang ${sec.passingGrade - sec.earnedScore} poin dari batas lulus ${sec.passingGrade}. Baca pembahasannya dulu, lalu coba paket baru.`;
     }
   }
 

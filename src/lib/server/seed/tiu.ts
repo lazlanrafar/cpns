@@ -7,7 +7,7 @@ export const TIU_QUESTIONS: QuestionSeed[] = [
     section: 'TIU',
     subtopic: 'Verbal - Analogi',
     question:
-      'Hubungan makna pada kalimat "Penjahit menggunakan jarum untuk menyambung kain" setara dengan kalimat...',
+      'Pola kalimat "Penjahit menggunakan jarum untuk menyambung kain" sejalan dengan...',
     options: {
       A: 'Dokter menggunakan rumah sakit untuk memeriksa pasien.',
       B: 'Guru menggunakan murid untuk menjelaskan pelajaran.',
@@ -17,62 +17,62 @@ export const TIU_QUESTIONS: QuestionSeed[] = [
     },
     answer: 'C',
     explanation:
-      'Pola kalimat soal adalah [Profesi] menggunakan [alat kerja langsung] untuk [tindakan] terhadap [objek kerja]. "Koki menggunakan pisau untuk memotong sayuran" memiliki hubungan analogi yang persis sama. Opsi A dan E memakai tempat/acara, bukan alat kerja.',
-    tip: 'Trik Al Faiz Analogi Kalimat: Ubah kalimat jadi rumus peran [Subjek - Alat - Aksi - Objek], lalu cocokkan 1-lawan-1.'
+      'Kalimat soal memasangkan profesi, alat kerja langsung, tindakan, dan objek kerjanya. Koki menggunakan pisau untuk memotong sayuran mengikuti pola yang persis sama. Opsi A dan E memakai tempat atau acara, bukan alat kerja.',
+    tip: 'Petakan peran tiap kata (profesi, alat, aksi, objek), lalu cocokkan satu per satu dengan opsi.'
   },
   {
     id: 47,
     section: 'TIU',
     subtopic: 'Verbal - Analogi',
     question:
-      'Hubungan sebab-akibat pada kalimat "Jika kemarau berkepanjangan melanda, debit sungai menyusut sehingga petani gagal panen" setara dengan...',
+      'Kalimat "Jika kemarau berkepanjangan melanda, debit sungai menyusut sehingga petani gagal panen" memiliki pola sebab-akibat yang sama dengan...',
     options: {
       A: 'Jika listrik padam, warga menyalakan lilin agar rumah tetap terang.',
-      B: 'Jika curah hujan ekstrem turun, tanggul jebol sehingga permukiman warga terendam banjir.',
+      B: 'Jika hujan ekstrem turun, tanggul jebol sehingga permukiman warga terendam banjir.',
       C: 'Jika siswa rajin berlatih, nilai ujian meningkat sehingga guru memberi pujian.',
-      D: 'Jika harga tiket naik, sebagian wisatawan memilih bepergian menggunakan kereta.',
-      E: 'Jika perpustakaan diperluas, koleksi buku bertambah meskipun jumlah pengunjung tetap.'
+      D: 'Jika harga tiket naik, sebagian wisatawan memilih bepergian memakai kereta.',
+      E: 'Jika perpustakaan diperluas, koleksi buku bertambah meski pengunjung tetap.'
     },
     answer: 'B',
     explanation:
-      'Kalimat soal mengikuti rantai sebab-akibat bencana alam: [Cuaca ekstrem] -> [kerusakan/perubahan kondisi fisik alam] -> [dampak kerugian bagi masyarakat]. Opsi B memiliki struktur dan nuansa kausalitas yang persis sejajar.',
-    tip: 'Perhatikan arah logika AND/SEHINGGA serta nuansa dampak (negatif-negatif vs positif-positif).'
+      'Rantai sebab-akibat pada soal berawal dari cuaca ekstrem, berlanjut ke kerusakan kondisi alam, lalu berdampak buruk bagi warga. Opsi B mengikuti urutan kejadian dan nuansa kerugian yang persis sejajar.',
+    tip: 'Cek kata hubung "sehingga" dan arah dampaknya, apakah sama-sama berujung kerugian atau keuntungan.'
   },
   {
     id: 48,
     section: 'TIU',
     subtopic: 'Verbal - Analogi',
     question:
-      'Kalimat "Katalog memuat daftar buku yang tersusun rapi di perpustakaan" beranalogi dengan...',
+      'Kalimat "Katalog memuat daftar buku yang tersusun rapi di perpustakaan" sepadan dengan...',
     options: {
       A: 'Kamus memuat arti kata yang ditulis oleh para sastrawan.',
-      B: 'Resep memuat bahan masakan yang dibeli dari pasar tradisional.',
+      B: 'Resep memuat bahan masakan yang dibeli di pasar tradisional.',
       C: 'Peta memuat garis lintang yang mengelilingi permukaan bumi.',
       D: 'Menu memuat daftar makanan yang tersedia di restoran.',
       E: 'Tiket memuat nomor kursi yang dicetak sebelum keberangkatan.'
     },
     answer: 'D',
     explanation:
-      'Polanya: [Media daftar/indeks] memuat [daftar item layanan/koleksi] yang berada di [lokasi spesifik]. "Menu" (daftar) memuat "makanan" (item) yang tersedia di "restoran" (lokasi).',
-    tip: 'Jangan terjebak kata yang mirip tema; fokus pada hubungan fungsi antarunsur kalimat.'
+      'Katalog adalah media daftar yang merinci koleksi buku di perpustakaan. Hubungan ini sejajar dengan menu sebagai daftar makanan yang tersedia di restoran.',
+    tip: 'Jangan terkecoh kata yang satu tema; lihat hubungan fungsinya antara daftar, isi, dan tempatnya.'
   },
   {
     id: 49,
     section: 'TIU',
     subtopic: 'Verbal - Analogi',
     question:
-      'Hubungan pada kalimat "Imunisasi dilakukan sejak dini agar tubuh kebal terhadap penyakit menular" setara dengan...',
+      'Pola kalimat "Imunisasi dilakukan sejak dini agar tubuh kebal terhadap penyakit menular" setara dengan...',
     options: {
-      A: 'Pencadangan data dilakukan secara berkala agar arsip kantor aman dari risiko kerusakan sistem.',
+      A: 'Pencadangan data dilakukan berkala agar arsip kantor aman dari kerusakan sistem.',
       B: 'Pemadaman api dilakukan petugas pemadam setelah kobaran api membesar di gudang.',
-      C: 'Renovasi gedung dilakukan agar kapasitas ruang rapat menjadi dua kali lipat.',
-      D: 'Pemasangan iklan dilakukan terus-menerus agar penjualan produk melampaui target.',
+      C: 'Renovasi gedung dilakukan agar kapasitas ruang rapat bertambah dua kali lipat.',
+      D: 'Pemasangan iklan dilakukan rutin agar penjualan produk melampaui target pasar.',
       E: 'Pemeriksaan kesehatan dilakukan setelah pasien merasakan gejala demam tinggi.'
     },
     answer: 'A',
     explanation:
-      'Kalimat soal menyatakan tindakan preventif (pencegahan sebelum masalah terjadi) agar terlindungi dari ancaman/risiko. Pencadangan data (backup) berkala adalah tindakan preventif agar arsip terlindungi dari kerusakan sistem.',
-    tip: 'Bedakan tindakan preventif (pencegahan) vs kuratif (penanganan setelah kejadian seperti opsi B dan E).'
+      'Imunisasi adalah langkah pencegahan sebelum penyakit datang. Pencadangan data berkala punya tujuan serupa, yakni mencegah hilangnya arsip saat sistem rusak, sedangkan opsi B dan E baru dilakukan setelah masalah terjadi.',
+    tip: 'Bedakan langkah pencegahan sebelum kejadian dan penanganan setelah kejadian seperti pada opsi B dan E.'
   },
 
   // === TIU VERBAL: SILOGISME (50 - 54) ===
@@ -81,7 +81,7 @@ export const TIU_QUESTIONS: QuestionSeed[] = [
     section: 'TIU',
     subtopic: 'Verbal - Silogisme',
     question:
-      'Jika seorang peserta lolos passing grade seluruh subtes SKD, maka ia berhak mengikuti Seleksi Kompetensi Bidang (SKB). Raka tidak berhak mengikuti SKB. Kesimpulan yang paling tepat adalah...',
+      'Jika seorang peserta lolos passing grade seluruh subtes SKD, maka ia berhak mengikuti Seleksi Kompetensi Bidang (SKB). Raka tidak berhak mengikuti SKB. Simpulan yang tepat dari kedua pernyataan tersebut adalah...',
     options: {
       A: 'Raka tidak mengikuti ujian SKD tahun ini.',
       B: 'Raka hanya gagal pada subtes TIU saja.',
@@ -91,69 +91,69 @@ export const TIU_QUESTIONS: QuestionSeed[] = [
     },
     answer: 'E',
     explanation:
-      'Gunakan kaidah Modus Tollens: Premis 1 (P → Q), Premis 2 (~Q), maka kesimpulan sah adalah ~P ("Raka tidak lolos passing grade pada seluruh subtes SKD", artinya minimal ada satu subtes yang tidak lolos PG).',
-    tip: 'Modus Tollens: Jika P → Q dan ~Q terjadi, pasti ~P terjadi. Jangan menambah asumsi di luar premis (seperti opsi A, B, C).'
+      'Dengan kaidah Modus Tollens, jika P berakibat Q dan ternyata bukan Q, maka pasti bukan P. Karena Raka tidak berhak mengikuti SKB, artinya Raka tidak lolos passing grade pada seluruh subtes SKD (minimal ada satu subtes yang tidak lolos ambang batas).',
+    tip: 'Pada pola "Jika P maka Q", begitu diketahui Q tidak terjadi, langsung simpulkan P tidak terjadi tanpa menambah asumsi di luar premis.'
   },
   {
     id: 51,
     section: 'TIU',
     subtopic: 'Verbal - Silogisme',
     question:
-      'Semua ASN wajib menjaga netralitas dalam pemilu. Sebagian warga Desa Makmur adalah ASN. Kesimpulan yang sah dari kedua premis tersebut adalah...',
+      'Semua ASN wajib menjaga netralitas dalam pemilu. Sebagian warga Desa Makmur adalah ASN. Berdasarkan kedua premis tersebut, simpulan yang sah adalah...',
     options: {
       A: 'Semua warga Desa Makmur wajib menjaga netralitas dalam pemilu.',
       B: 'Sebagian warga Desa Makmur wajib menjaga netralitas dalam pemilu.',
-      C: 'Sebagian warga Desa Makmur tidak boleh menggunakan hak pilih.',
+      C: 'Sebagian warga Desa Makmur tidak boleh memakai hak pilihnya.',
       D: 'Semua orang yang netral dalam pemilu adalah warga Desa Makmur.',
-      E: 'Tidak ada warga Desa Makmur yang menjadi ASN.'
+      E: 'Tidak ada satu pun warga Desa Makmur yang berstatus sebagai ASN.'
     },
     answer: 'B',
     explanation:
-      'Hukum kuantor silogisme: Premis universal ("Semua") + premis partikular ("Sebagian") menghasilkan kesimpulan partikular ("Sebagian"). Karena sebagian warga Desa Makmur adalah ASN dan semua ASN wajib netral, maka sebagian warga Desa Makmur wajib menjaga netralitas.',
-    tip: 'Trik cepat Viracun: Semua + Sebagian = Sebagian! Coret kata yang sama ("ASN") lalu gabungkan sisanya.'
+      'Premis universal ("Semua") digabung dengan premis partikular ("Sebagian") selalu menghasilkan kesimpulan partikular ("Sebagian"). Karena sebagian warga Desa Makmur adalah ASN dan seluruh ASN wajib netral, maka sebagian warga Desa Makmur wajib menjaga netralitas dalam pemilu.',
+    tip: 'Gabungan "Semua" dan "Sebagian" pasti berujung "Sebagian". Coret kata penghubung yang sama ("ASN"), lalu rangkai sisanya.'
   },
   {
     id: 52,
     section: 'TIU',
     subtopic: 'Verbal - Silogisme',
     question:
-      'Jika hujan turun deras, jalan protokol mengalami kemacetan. Jika jalan protokol mengalami kemacetan, bus transkota datang terlambat. Hari ini bus transkota tidak datang terlambat. Simpulan yang tepat adalah...',
+      'Jika hujan turun deras, jalan protokol mengalami kemacetan. Jika jalan protokol mengalami kemacetan, bus transkota datang terlambat. Hari ini bus transkota tidak datang terlambat. Apa simpulan yang tepat?',
     options: {
-      A: 'Hari ini jalan protokol macet tetapi bus mencari jalur alternatif.',
-      B: 'Hari ini hujan turun rintik-rintik di sepanjang jalan protokol.',
-      C: 'Hari ini tidak banyak penumpang di halte bus transkota.',
+      A: 'Jalan protokol macet, lalu bus lewat jalur lain.',
+      B: 'Hari ini hujan turun rintik-rintik di jalan.',
+      C: 'Penumpang di halte bus transkota tidak banyak.',
       D: 'Hari ini hujan tidak turun deras.',
-      E: 'Jika tidak hujan deras, maka bus transkota pasti tepat waktu.'
+      E: 'Jika tidak hujan deras, bus pasti tepat waktu.'
     },
     answer: 'D',
     explanation:
-      'Silogisme hipotesis: (Hujan deras → Macet) dan (Macet → Bus terlambat) menghasilkan (Hujan deras → Bus terlambat). Dengan fakta ~Bus terlambat (Modus Tollens), maka kesimpulan pasti adalah ~Hujan deras ("Hari ini hujan tidak turun deras").',
-    tip: 'Rantai A → B → C jika diketahui ~C, langsung tarik mundur ke ~A!'
+      'Gabungkan kedua premis secara berantai: hujan deras menyebabkan macet, dan macet menyebabkan bus terlambat, jadi hujan deras berakibat bus terlambat. Karena hari ini bus tidak terlambat, menurut Modus Tollens artinya hujan tidak turun deras.',
+    tip: 'Pada rantai sebab-akibat tiga tahap (A menyebabkan B, lalu B menyebabkan C), jika C tidak terjadi, langsung tarik mundur bahwa A juga tidak terjadi.'
   },
   {
     id: 53,
     section: 'TIU',
     subtopic: 'Verbal - Silogisme',
     question:
-      'Jika laporan selesai tepat waktu dan disetujui kepala dinas, maka tim mendapatkan penghargaan. Ternyata tim tidak mendapatkan penghargaan. Kesimpulan yang benar adalah...',
+      'Jika laporan selesai tepat waktu dan disetujui kepala dinas, maka tim mendapatkan penghargaan. Ternyata tim tidak mendapatkan penghargaan. Pernyataan manakah yang pasti benar?',
     options: {
       A: 'Laporan tidak selesai tepat waktu dan tidak disetujui kepala dinas.',
-      B: 'Laporan selesai tepat waktu tetapi kepala dinas sedang dinas luar.',
+      B: 'Laporan selesai tepat waktu, tetapi kepala dinas sedang dinas luar.',
       C: 'Laporan tidak selesai tepat waktu atau tidak disetujui kepala dinas.',
-      D: 'Laporan pasti belum selesai dikerjakan oleh tim.',
-      E: 'Kepala dinas menolak seluruh laporan yang masuk.'
+      D: 'Laporan pasti belum selesai dikerjakan seluruhnya oleh tim.',
+      E: 'Kepala dinas menolak seluruh laporan yang masuk dari tim.'
     },
     answer: 'C',
     explanation:
-      'Bentuk premis: (P ∧ Q) → R. Karena ~R terjadi, maka ~(P ∧ Q). Menurut Hukum De Morgan, ~(P ∧ Q) ≡ (~P ∨ ~Q), yaitu "Laporan tidak selesai tepat waktu ATAU tidak disetujui kepala dinas".',
-    tip: 'Hukum De Morgan sering keluar di SKD 2024: Ingkaran dari (P DAN Q) adalah (~P ATAU ~Q)!'
+      'Pernyataan soal berbentuk: jika P dan Q terpenuhi, maka R terjadi. Karena R tidak terjadi, syarat (P dan Q) pasti tidak terpenuhi. Menurut Hukum De Morgan, ingkaran dari "P dan Q" adalah "bukan P atau bukan Q", jadi laporan tidak selesai tepat waktu atau tidak disetujui kepala dinas.',
+    tip: 'Ingat Hukum De Morgan yang sering keluar di SKD: ingkaran dari "P dan Q" berubah menjadi "bukan P atau bukan Q".'
   },
   {
     id: 54,
     section: 'TIU',
     subtopic: 'Verbal - Silogisme',
     question:
-      'Tidak ada satu pun peserta yang datang terlambat diperbolehkan masuk ruang ujian CAT. Sebagian peserta sesi pertama datang terlambat. Kesimpulan yang tepat adalah...',
+      'Tidak ada satu pun peserta yang datang terlambat diperbolehkan masuk ruang ujian CAT. Sebagian peserta sesi pertama datang terlambat. Simpulan yang benar adalah...',
     options: {
       A: 'Sebagian peserta sesi pertama tidak diperbolehkan masuk ruang ujian CAT.',
       B: 'Semua peserta sesi pertama tidak diperbolehkan masuk ruang ujian CAT.',
@@ -163,8 +163,8 @@ export const TIU_QUESTIONS: QuestionSeed[] = [
     },
     answer: 'A',
     explanation:
-      'Premis 1 universal negatif ("Tidak ada terlambat yang boleh masuk") + Premis 2 partikular positif ("Sebagian sesi 1 terlambat") menghasilkan kesimpulan partikular negatif: "Sebagian peserta sesi pertama tidak diperbolehkan masuk ruang ujian CAT".',
-    tip: 'Premis Negatif + Partikular -> Kesimpulan WAJIB Partikular Negatif ("Sebagian ... tidak ...").'
+      'Premis pertama bernada negatif menyeluruh (tidak ada peserta terlambat yang boleh masuk) dan premis kedua bersifat sebagian (sebagian peserta sesi pertama terlambat). Gabungannya menghasilkan simpulan sebagian negatif: sebagian peserta sesi pertama tidak diperbolehkan masuk ruang ujian CAT.',
+    tip: 'Premis negatif digabung dengan premis "sebagian" selalu menghasilkan kesimpulan berbentuk "Sebagian ... tidak ...".'
   },
 
   // === TIU VERBAL: PENALARAN ANALITIS (55 - 58) ===
@@ -183,8 +183,8 @@ export const TIU_QUESTIONS: QuestionSeed[] = [
     },
     answer: 'C',
     explanation:
-      'Susun pertidaksamaan: (1) Eko > Citra > Andi. (2) Dewi > Budi > Eko. Gabungkan keduanya: Dewi (1) > Budi (2) > Eko (3) > Citra (4) > Andi (5). Peringkat ketiga tertinggi adalah Eko.',
-    tip: 'Langsung tulis simbol > di kertas buram saat membaca soal agar tidak perlu membaca ulang.'
+      'Dari keterangan pertama, urutannya Eko > Citra > Andi. Dari keterangan kedua, Dewi > Budi > Eko. Jika digabung menjadi Dewi (1) > Budi (2) > Eko (3) > Citra (4) > Andi (5), sehingga peringkat ketiga tertinggi adalah Eko.',
+    tip: 'Begitu membaca soal perbandingan, langsung catat tanda ">" di kertas buram supaya tidak perlu bolak-balik membaca teks.'
   },
   {
     id: 56,
@@ -201,8 +201,8 @@ export const TIU_QUESTIONS: QuestionSeed[] = [
     },
     answer: 'D',
     explanation:
-      'Kursi 1 = P, Kursi 6 = U. R tepat di kanan P maka Kursi 2 = R. Tersisa kursi 3, 4, 5 untuk blok berurutan Q - T - S. Jadi Kursi 3 = Q, Kursi 4 = T, Kursi 5 = S.',
-    tip: 'Kunci kursi pasti lebih dulu (1, 6, 2), lalu masukkan blok 3 orang (Q-T-S) ke slot tersisa.'
+      'P duduk di kursi 1 dan U di kursi 6. Karena R tepat di kanan P, maka R menempati kursi 2. Sisa kursi 3, 4, dan 5 harus diisi urutan Q, T, S secara berturut-turut, sehingga kursi nomor 4 ditempati T.',
+    tip: 'Kunci posisi yang sudah pasti lebih dulu (kursi 1, 6, dan 2), lalu masukkan paket berurutan tiga orang (Q, T, S) ke slot yang tersisa.'
   },
   {
     id: 57,
@@ -219,8 +219,8 @@ export const TIU_QUESTIONS: QuestionSeed[] = [
     },
     answer: 'B',
     explanation:
-      'Rabu = Humas. Umum setelah Rabu dan bukan Kamis berarti Jumat = Umum. Pasangan berurutan Arsip lalu Keuangan hanya bisa menempati Senin (Arsip) dan Selasa (Keuangan). Maka sisa hari Kamis pasti ditempati bidang Data.',
-    tip: 'Cari syarat "berurutan" (Arsip-Keuangan) karena slot dua hari kosong bersebelahan biasanya langsung terkunci.'
+      'Humas bertugas pada hari Rabu. Umum bertugas setelah Rabu dan bukan Kamis, berarti Umum di hari Jumat. Karena Keuangan tepat sehari setelah Arsip, satu-satunya pasangan hari bersebelahan yang tersisa adalah Senin (Arsip) dan Selasa (Keuangan). Jadi hari Kamis pasti diisi bidang Data.',
+    tip: 'Dahulukan syarat dua hal yang harus berurutan (Arsip lalu Keuangan), karena biasanya hanya ada satu pasang hari kosong yang muat.'
   },
   {
     id: 58,
@@ -237,8 +237,8 @@ export const TIU_QUESTIONS: QuestionSeed[] = [
     },
     answer: 'E',
     explanation:
-      'Beri nomor posisi 1 sampai 6 searah jarum jam: A = 1, maka D = 4 (berhadapan). B satu langkah searah jarum jam dari A maka B = 2, sehingga C = 5 (berhadapan B). E di antara A (1) dan C (5) berarti E = 6. Sisa posisi 3 adalah F. Posisi yang berhadapan dengan E (6) adalah posisi 3, yaitu F.',
-    tip: 'Pada meja bundar 6 orang, pasangan berhadapan selalu berselisih 3 nomor: (1-4), (2-5), (3-6).'
+      'Beri nomor kursi 1 sampai 6 searah jarum jam. Misalkan A di kursi 1, maka D di kursi 4 karena berhadapan. B satu posisi searah jarum jam setelah A, jadi B di kursi 2 dan C di kursi 5. E di antara A (1) dan C (5), berarti E di kursi 6, sehingga sisa kursi 3 milik F. Kursi yang berhadapan dengan E (6) adalah kursi 3, yaitu F.',
+    tip: 'Di meja bundar berisi 6 kursi, orang yang duduk berhadapan selalu berselisih 3 nomor: 1 dengan 4, 2 dengan 5, dan 3 dengan 6.'
   },
 
   // === TIU NUMERIK: BERHITUNG CEPAT (59 - 61) ===
@@ -256,8 +256,8 @@ export const TIU_QUESTIONS: QuestionSeed[] = [
     },
     answer: 'D',
     explanation:
-      'Gunakan identitas aljabar a² − b² = (a + b)(a − b). Maka 78² − 22² = (78 + 22)(78 − 22) = 100 × 56. Dibagi 56 hasilnya 100. Selanjutnya 15% × 200 = 30. Jadi total = 100 + 30 = 130.',
-    tip: 'Trik Al Faiz: Jangan pernah menguadratkan angka besar! Langsung pakai rumus a² − b² = (a+b)(a−b).'
+      'Pakai rumus selisih kuadrat a² − b² = (a + b)(a − b). Jadi 78² − 22² = (78 + 22)(78 − 22) = 100 × 56. Saat dibagi 56, hasilnya langsung 100. Sementara itu, 15% × 200 = 30. Total akhirnya 100 + 30 = 130.',
+    tip: 'Jangan kuadratkan angka besar satu per satu. Begitu melihat bentuk a² − b², langsung pecah menjadi (a + b)(a − b).'
   },
   {
     id: 60,
@@ -273,8 +273,8 @@ export const TIU_QUESTIONS: QuestionSeed[] = [
     },
     answer: 'A',
     explanation:
-      'Ubah persen istimewa ke pecahan: 37,5% = 3/8 dan 12,5% = 1/8. Hitung per suku: (3/8 × 64) = 24; (5/6 × 42) = 35; (1/8 × 48) = 6. Maka 24 + 35 − 6 = 53.',
-    tip: 'Hafalkan pecahan istimewa wajib TIU: 12,5% = 1/8; 25% = 1/4; 37,5% = 3/8; 62,5% = 5/8; 87,5% = 7/8.'
+      'Ubah persen istimewa menjadi pecahan biasa: 37,5% = 3/8 dan 12,5% = 1/8. Hitung tiap bagian: (3/8 × 64) = 24, (5/6 × 42) = 35, dan (1/8 × 48) = 6. Hasilnya 24 + 35 − 6 = 53.',
+    tip: 'Hafalkan pecahan perdelapanan yang paling sering keluar di TIU: 12,5% = 1/8, 25% = 1/4, 37,5% = 3/8, 62,5% = 5/8, dan 87,5% = 7/8.'
   },
   {
     id: 61,
@@ -290,8 +290,8 @@ export const TIU_QUESTIONS: QuestionSeed[] = [
     },
     answer: 'C',
     explanation:
-      'Faktorkan bentuk aljabar: 4x² + 8xy + 4y² = 4(x² + 2xy + y²) = 4(x + y)². Karena x = 0,75 dan y = 0,25, maka x + y = 1. Sehingga 4(1)² = 4.',
-    tip: 'Lihat koefisien 1 : 2 : 1 (atau 4 : 8 : 4) — itu sinyal kuat kuadrat sempurna (x + y)²!'
+      'Keluarkan faktor 4 lebih dulu: 4x² + 8xy + 4y² = 4(x² + 2xy + y²) = 4(x + y)². Karena x = 0,75 dan y = 0,25, maka x + y = 1. Hasil akhirnya 4 × 1² = 4.',
+    tip: 'Perbandingan koefisien 1 : 2 : 1 (atau 4 : 8 : 4) menandakan bentuk kuadrat sempurna (x + y)², jadi jangan hitung tiap suku terpisah.'
   },
 
   // === TIU NUMERIK: DERET ANGKA (62 - 65) ===
@@ -309,8 +309,8 @@ export const TIU_QUESTIONS: QuestionSeed[] = [
     },
     answer: 'B',
     explanation:
-      'Selisih antarsuku membentuk barisan aritmetika: 7−4 = +3, 13−7 = +6, 22−13 = +9, 34−22 = +12. Selisih berikutnya adalah +15, sehingga 34 + 15 = 49.',
-    tip: 'Jika angka naik stabil tapi tidak terlalu tajam, cek selisih tingkat 1 lalu tingkat 2.'
+      'Selisih antarsuku naik teratur kelipatan 3: 7 − 4 = +3, 13 − 7 = +6, 22 − 13 = +9, dan 34 − 22 = +12. Selisih berikutnya adalah +15, jadi angka selanjutnya 34 + 15 = 49.',
+    tip: 'Kalau angka terus naik perlahan tanpa lonjakan tajam, cek selisih tingkat pertama lalu selisih tingkat kedua.'
   },
   {
     id: 63,
@@ -326,8 +326,8 @@ export const TIU_QUESTIONS: QuestionSeed[] = [
     },
     answer: 'E',
     explanation:
-      'Deret terdiri dari dua larik lompat satu suku. Larik ganjil: 5, 10, 15, 20, 25 (pola +5). Larik genap: 40, 34, 28, 22 (pola −6). Suku ke-8 adalah 22 dan suku ke-9 adalah 25.',
-    tip: 'Deret naik-turun drastis (kecil-besar-kecil-besar) hampir pasti menggunakan pola lompat 1 (dua larik).'
+      'Deret ini terdiri dari dua pola yang berselang-seling. Suku ganjil bertambah 5 (5, 10, 15, 20, lalu 25), sedangkan suku genap berkurang 6 (40, 34, 28, lalu 22). Jadi suku ke-8 adalah 22 dan suku ke-9 adalah 25.',
+    tip: 'Deret yang naik turun berulang (kecil, besar, kecil, besar) hampir selalu memakai pola lompat satu suku.'
   },
   {
     id: 64,
@@ -343,8 +343,8 @@ export const TIU_QUESTIONS: QuestionSeed[] = [
     },
     answer: 'A',
     explanation:
-      'Pola operasi bergantian ×2 lalu −2: 3 × 2 = 6; 6 − 2 = 4; 4 × 2 = 8; 8 − 2 = 6; 6 × 2 = 12; 12 − 2 = 10; selanjutnya 10 × 2 = 20.',
-    tip: 'Cek hubungan pasangan bersebelahan: 3→6, 4→8, 6→12, maka 10→20!'
+      'Operasinya bergantian kali 2 lalu kurang 2: 3 × 2 = 6, 6 − 2 = 4, 4 × 2 = 8, 8 − 2 = 6, 6 × 2 = 12, 12 − 2 = 10. Langkah selanjutnya 10 × 2 = 20.',
+    tip: 'Perhatikan pasangan angka berdekatan yang langsung berlipat dua: 3 menjadi 6, 4 menjadi 8, 6 menjadi 12, maka 10 menjadi 20.'
   },
   {
     id: 65,
@@ -360,8 +360,8 @@ export const TIU_QUESTIONS: QuestionSeed[] = [
     },
     answer: 'D',
     explanation:
-      'Deret menggunakan pola Fibonacci (setiap suku adalah jumlah dua suku sebelumnya): 2+5=7, 5+7=12, 7+12=19, 12+19=31, maka 19+31 = 50.',
-    tip: 'Jika dua angka awal dijumlahkan langsung menghasilkan angka ketiga (2+5=7), segera uji pola Fibonacci.'
+      'Tiap suku merupakan jumlah dari dua suku sebelumnya (deret Fibonacci): 2 + 5 = 7, 5 + 7 = 12, 7 + 12 = 19, dan 12 + 19 = 31. Suku berikutnya adalah 19 + 31 = 50.',
+    tip: 'Begitu dua angka pertama jika dijumlahkan langsung menghasilkan angka ketiga (2 + 5 = 7), uji pola Fibonacci terlebih dulu.'
   },
 
   // === TIU NUMERIK: PERBANDINGAN KUANTITATIF (66 - 68) ===
@@ -380,15 +380,15 @@ export const TIU_QUESTIONS: QuestionSeed[] = [
     },
     answer: 'B',
     explanation:
-      'Hitung masing-masing: P = (1/4) × 320 = 80. Q = (2/5) × 225 = 2 × 45 = 90. Karena 80 < 90, maka P < Q.',
-    tip: 'Sederhanakan dulu sebelum mengalikan: 225 ÷ 5 = 45, lalu × 2 = 90.'
+      'Hitung satu per satu: P = (1/4) × 320 = 80, sedangkan Q = (2/5) × 225 = 2 × 45 = 90. Karena 80 < 90, hubungan yang benar adalah P < Q.',
+    tip: 'Bagi dulu sebelum mengali supaya angkanya tetap kecil: 225 ÷ 5 = 45, lalu 45 × 2 = 90.'
   },
   {
     id: 67,
     section: 'TIU',
     subtopic: 'Numerik - Perbandingan',
     question:
-      'Sebuah proyek penataan arsip dapat diselesaikan oleh 12 pekerja dalam 20 hari. Jika proyek ingin dipercepat agar selesai dalam 15 hari, dan X adalah banyak TAMBAHAN pekerja yang dibutuhkan sementara Y = 5, maka hubungan X dan Y adalah...',
+      'Sebuah proyek penataan arsip dapat diselesaikan oleh 12 pekerja dalam 20 hari. Jika proyek ingin selesai dalam 15 hari, lalu X adalah banyak tambahan pekerja yang dibutuhkan sementara Y = 5, maka hubungan X dan Y adalah...',
     options: {
       A: 'X > Y',
       B: 'X < Y',
@@ -398,15 +398,15 @@ export const TIU_QUESTIONS: QuestionSeed[] = [
     },
     answer: 'B',
     explanation:
-      'Perbandingan berbalik nilai (waktu lebih cepat butuh pekerja lebih banyak): Pekerja total = (12 × 20) / 15 = 240 / 15 = 16 pekerja. Tambahan pekerja X = 16 − 12 = 4 orang. Karena X = 4 dan Y = 5, maka X < Y.',
-    tip: 'Waspada jebakan legendaris TIU! Cek apakah soal menanyakan "total pekerja" (16) atau "tambahan pekerja" (4).'
+      'Makin singkat waktunya, makin banyak pekerja yang dibutuhkan (perbandingan berbalik nilai). Total pekerja = (12 × 20) / 15 = 240 / 15 = 16 orang. Karena sudah ada 12 pekerja, tambahan pekerja X = 16 − 12 = 4 orang. Dengan X = 4 dan Y = 5, maka X < Y.',
+    tip: 'Baca teliti apa yang ditanyakan soal, apakah total pekerja (16) atau tambahan pekerja (4). Ini jebakan paling sering muncul di TIU.'
   },
   {
     id: 68,
     section: 'TIU',
     subtopic: 'Numerik - Perbandingan',
     question:
-      'Kendaraan dinas membutuhkan 15 liter bahan bakar untuk menempuh jarak 180 km. Jika A adalah bahan bakar (liter) yang dibutuhkan untuk menempuh jarak 300 km dengan kondisi sama dan B = 25, maka...',
+      'Kendaraan dinas menghabiskan 15 liter bahan bakar untuk menempuh jarak 180 km. Jika A adalah bahan bakar (dalam liter) yang dibutuhkan untuk jarak 300 km dengan kondisi sama dan B = 25, maka...',
     options: {
       A: 'A > B',
       B: 'A < B',
@@ -416,8 +416,8 @@ export const TIU_QUESTIONS: QuestionSeed[] = [
     },
     answer: 'C',
     explanation:
-      'Perbandingan senilai: 1 liter menempuh 180 / 15 = 12 km. Untuk jarak 300 km diperlukan A = 300 / 12 = 25 liter. Maka A = B.',
-    tip: 'Cari rasio satuan dulu (12 km/liter) agar hitung 300 ÷ 12 selesai dalam 3 detik.'
+      'Ini perbandingan senilai: tiap 1 liter menempuh 180 / 15 = 12 km. Untuk jarak 300 km dibutuhkan A = 300 / 12 = 25 liter. Karena A = 25 dan B = 25, maka A = B.',
+    tip: 'Cari dulu konsumsi per satuannya (12 km per liter) agar pembagian 300 ÷ 12 bisa selesai dalam hitungan detik.'
   },
 
   // === TIU NUMERIK: SOAL CERITA (69 - 71) ===
@@ -436,15 +436,15 @@ export const TIU_QUESTIONS: QuestionSeed[] = [
     },
     answer: 'C',
     explanation:
-      'Rumus berpapasan waktu berangkat sama: t = Jarak / (v₁ + v₂) = 260 / (60 + 70) = 260 / 130 = 2 jam. Jadi keduanya berpapasan pada 07.00 + 2 jam = 09.00.',
-    tip: 'Rumus kilat Al Faiz: Berpapasan = kecepatan DIJUMLAH; menyusul = kecepatan DIKURANG.'
+      'Karena kedua mobil berangkat bersamaan dari arah berlawanan, waktu berpapasan t = Jarak / (v₁ + v₂) = 260 / (60 + 70) = 260 / 130 = 2 jam. Jadi keduanya berpapasan pukul 07.00 + 2 jam = 09.00.',
+    tip: 'Saat dua kendaraan berpapasan, kecepatannya dijumlahkan; saat saling menyusul, kecepatannya dikurangkan.'
   },
   {
     id: 70,
     section: 'TIU',
     subtopic: 'Numerik - Soal Cerita',
     question:
-      'Sebuah perangkat laptop kantor seharga Rp8.000.000 mendapatkan diskon 20%, lalu diberikan tambahan diskon 10% dari harga setelah diskon pertama. Berapa harga akhir yang harus dibayar?',
+      'Sebuah laptop kantor seharga Rp8.000.000 mendapat diskon 20%, lalu diberi tambahan diskon 10% dari harga setelah potongan pertama. Berapa harga akhir yang harus dibayar?',
     options: {
       A: 'Rp5.400.000',
       B: 'Rp5.600.000',
@@ -454,8 +454,8 @@ export const TIU_QUESTIONS: QuestionSeed[] = [
     },
     answer: 'D',
     explanation:
-      'Diskon bertingkat tidak dijumlah langsung menjadi 30%. Setelah diskon 20%: 80% × Rp8.000.000 = Rp6.400.000. Setelah tambahan diskon 10%: 90% × Rp6.400.000 = Rp5.760.000.',
-    tip: 'Trik cepat diskon ganda 20% + 10%: kalikan persentase bayar = 0,8 × 0,9 = 0,72 → 72% × 8 jt = 5,76 jt.'
+      'Diskon bertingkat tidak bisa langsung dijumlahkan menjadi 30%. Setelah potongan 20%, harganya menjadi 80% × Rp8.000.000 = Rp6.400.000. Setelah potongan kedua 10%, harga akhirnya 90% × Rp6.400.000 = Rp5.760.000.',
+    tip: 'Untuk diskon ganda 20% lalu 10%, kalikan saja persentase yang dibayar: 0,8 × 0,9 = 0,72, lalu hitung 72% × Rp8.000.000 = Rp5.760.000.'
   },
   {
     id: 71,
@@ -472,8 +472,8 @@ export const TIU_QUESTIONS: QuestionSeed[] = [
     },
     answer: 'E',
     explanation:
-      'Sederhanakan perbandingan jumlah peserta 18 : 12 = 3 : 2. Rata-rata gabungan = (3 × 95 + 2 × 110) / (3 + 2) = (285 + 220) / 5 = 505 / 5 = 101.',
-    tip: 'Trik Al Faiz Rata-rata Gabungan: Kecilkan jumlah anggota menjadi rasio terkecil (18:12 → 3:2) agar angkanya ringan!'
+      'Kecilkan dulu perbandingan jumlah peserta 18 : 12 menjadi 3 : 2 agar hitungannya ringan. Rata-rata gabungan = (3 × 95 + 2 × 110) / (3 + 2) = (285 + 220) / 5 = 505 / 5 = 101.',
+    tip: 'Pada soal rata-rata gabungan, sederhanakan dulu jumlah anggotanya menjadi rasio terkecil (18 : 12 menjadi 3 : 2) supaya angkanya mudah dihitung.'
   },
 
   // === TIU FIGURAL: ANALOGI GAMBAR (72 - 74) ===
@@ -482,7 +482,7 @@ export const TIU_QUESTIONS: QuestionSeed[] = [
     section: 'TIU',
     subtopic: 'Figural - Analogi',
     question:
-      'Perhatikan pasangan gambar pada baris atas. Gambar manakah (A–E) yang tepat untuk menggantikan tanda tanya (?) berdasarkan pola perubahan yang sama?',
+      'Perhatikan pasangan gambar pada baris atas. Gambar manakah (A sampai E) yang tepat menggantikan tanda tanya (?) berdasarkan pola perubahan yang sama?',
     svg: `<svg viewBox="0 0 640 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Soal Figural Analogi 72">
       <rect x="10" y="8" width="620" height="92" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
       <polygon points="80,26 52,78 108,78" fill="#1e3a8a" stroke="#0f172a" stroke-width="2.5"/>
@@ -530,8 +530,8 @@ export const TIU_QUESTIONS: QuestionSeed[] = [
     },
     answer: 'B',
     explanation:
-      'Pola pasangan pertama: Segitiga gelap (3 sisi) berubah menjadi Persegi putih (4 sisi) — artinya jumlah sisi bertambah 1 (+1) dan warna isi dibalik (gelap menjadi putih). Maka Persegi gelap (4 sisi) berubah menjadi Segilima putih (5 sisi), yaitu Gambar B.',
-    tip: 'Pecah perubahan figural jadi dua cek terpisah: (1) Bentuk/jumlah sisi, (2) Warna/arsiran.'
+      'Pada pasangan pertama, segitiga gelap (3 sisi) berubah menjadi persegi putih (4 sisi). Artinya jumlah sisi bertambah 1 dan warna isinya dibalik dari gelap ke putih. Dengan aturan sama, persegi gelap (4 sisi) berubah menjadi segilima putih (5 sisi), yaitu Gambar B.',
+    tip: 'Pecah soal figural menjadi dua pengecekan terpisah: pertama jumlah sisi atau bentuknya, kedua warna atau arsirannya.'
   },
   {
     id: 73,
@@ -636,8 +636,8 @@ export const TIU_QUESTIONS: QuestionSeed[] = [
     },
     answer: 'D',
     explanation:
-      'Panah berputar 90° searah jarum jam (atas → kanan) dan titik di pangkal bertambah 1 (1 → 2). Maka panah ke kanan dengan 2 titik berubah menjadi panah ke bawah dengan 3 titik, yaitu Gambar D.',
-    tip: 'Eliminasi cepat: cukup cek arah rotasi dulu (kanan + 90° CW = bawah), tersisa A dan D, lalu hitung titiknya!'
+      'Panah berputar 90° searah jarum jam (dari atas ke kanan) dan titik di pangkalnya bertambah 1 (dari 1 menjadi 2). Maka panah ke kanan dengan 2 titik berubah menjadi panah ke bawah dengan 3 titik, yaitu Gambar D.',
+    tip: 'Cek arah putaran lebih dulu (kanan diputar 90° searah jarum jam menjadi ke bawah), sehingga langsung tersisa A dan D. Setelah itu tinggal hitung titiknya.'
   },
   {
     id: 74,
@@ -706,8 +706,8 @@ export const TIU_QUESTIONS: QuestionSeed[] = [
     },
     answer: 'A',
     explanation:
-      'Bentuk luar dan bentuk dalam saling bertukar peran serta ukuran (Persegi luar + Lingkaran dalam → Lingkaran luar + Persegi dalam). Maka Segitiga luar + Persegi dalam berubah menjadi Persegi luar + Segitiga dalam (Gambar A).',
-    tip: 'Pola "tukar luar-dalam" adalah salah satu pola analogi figural paling sering muncul di CAT BKN.'
+      'Bentuk luar dan bentuk dalam saling bertukar posisi sekaligus ukuran: persegi luar berisi lingkaran dalam berubah menjadi lingkaran luar berisi persegi dalam. Maka segitiga luar berisi persegi dalam berubah menjadi persegi luar berisi segitiga dalam, yaitu Gambar A.',
+    tip: 'Pola tukar posisi luar dan dalam sangat sering muncul di soal analogi figural CAT BKN, jadi langsung cek bentuk luarnya dulu.'
   },
 
   // === TIU FIGURAL: KETIDAKSAMAAN GAMBAR (75 - 77) ===
@@ -716,7 +716,7 @@ export const TIU_QUESTIONS: QuestionSeed[] = [
     section: 'TIU',
     subtopic: 'Figural - Ketidaksamaan',
     question:
-      'Dari lima gambar berikut, empat gambar mengikuti satu aturan hubungan yang sama antara bentuk bangun dan titik di dalamnya. Tentukan satu gambar yang BERBEDA!',
+      'Dari lima gambar berikut, empat gambar mengikuti aturan yang sama antara bentuk bangun dan banyak titik di dalamnya. Tentukan satu gambar yang berbeda.',
     svg: `<svg viewBox="0 0 640 132" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Soal Figural Ketidaksamaan 75">
       <!-- A: Triangle (3) + 3 dots -->
       <g transform="translate(14,10)">
@@ -778,15 +778,15 @@ export const TIU_QUESTIONS: QuestionSeed[] = [
     },
     answer: 'C',
     explanation:
-      'Pada gambar A (3 sisi, 3 titik), B (4 sisi, 4 titik), D (6 sisi, 6 titik), dan E (3 sisi, 3 titik), jumlah titik selalu sama dengan jumlah sisi bangun. Hanya Gambar C (segilima, 5 sisi) yang berisi 4 titik.',
-    tip: 'Pada soal ketidaksamaan poligon + titik, selalu bandingkan: jumlah sisi vs jumlah titik!'
+      'Pada gambar A (3 sisi, 3 titik), B (4 sisi, 4 titik), D (6 sisi, 6 titik), dan E (3 sisi, 3 titik), banyak titik selalu sama dengan jumlah sisi bangunnya. Hanya Gambar C (segilima, 5 sisi) yang berisi 4 titik.',
+    tip: 'Kalau melihat poligon berisi titik pada soal ketidaksamaan, langsung bandingkan jumlah sisi bangun dengan jumlah titik di dalamnya.'
   },
   {
     id: 76,
     section: 'TIU',
     subtopic: 'Figural - Ketidaksamaan',
     question:
-      'Empat dari lima gambar berikut merupakan bangun identik yang hanya mengalami rotasi (perputaran) pada bidang datar. Tentukan satu gambar yang BERBEDA (hasil pencerminan):',
+      'Empat dari lima gambar berikut merupakan bangun identik yang hanya diputar pada bidang datar. Tentukan satu gambar yang berbeda karena merupakan hasil pencerminan.',
     svg: `<svg viewBox="0 0 640 132" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Soal Figural Ketidaksamaan 76">
       <!-- A: 0 deg -->
       <g transform="translate(14,10)">
@@ -848,8 +848,8 @@ export const TIU_QUESTIONS: QuestionSeed[] = [
     },
     answer: 'E',
     explanation:
-      'Jika Anda berjalan dari ujung kotak hitam menuju sudut siku-siku lalu belok ke titik biru: pada A, B, C, dan D belokannya selalu ke KIRI (berlawanan arah jarum jam). Hanya pada Gambar E belokannya ke KANAN karena merupakan hasil pencerminan.',
-    tip: 'Trik rotasi vs cermin ala Al Faiz: Jalan dari ujung pangkal ke ujung titik, cek belok kiri atau belok kanan!'
+      'Bayangkan berjalan dari ujung kotak hitam menuju sudut siku-siku, lalu berbelok ke titik biru. Pada A, B, C, dan D, belokannya selalu ke kiri (berlawanan arah jarum jam). Hanya pada Gambar E belokannya ke kanan karena sudah dicerminkan.',
+    tip: 'Untuk membedakan rotasi dan pencerminan, susuri garis dari satu ujung ke ujung lain lalu cek arah beloknya (kiri atau kanan).'
   },
   {
     id: 77,
@@ -913,8 +913,8 @@ export const TIU_QUESTIONS: QuestionSeed[] = [
     },
     answer: 'D',
     explanation:
-      'Gambar A, B, C, dan E masing-masing memiliki tepat 2 kotak terarsir dari 4 kotak (proporsi 50%). Hanya Gambar D yang memiliki 3 kotak terarsir (75%).',
-    tip: 'Hitung cepat elemen terarsir sebelum mencari pola rotasi yang rumit.'
+      'Gambar A, B, C, dan E masing-masing memiliki 2 kotak terarsir dari 4 kotak (proporsi 50%). Hanya Gambar D yang memiliki 3 kotak terarsir (75%).',
+    tip: 'Hitung dulu jumlah bagian yang diarsir sebelum sibuk mencari pola rotasi yang rumit.'
   },
 
   // === TIU FIGURAL: SERIAL GAMBAR (78 - 80) ===
@@ -1026,8 +1026,8 @@ export const TIU_QUESTIONS: QuestionSeed[] = [
     },
     answer: 'A',
     explanation:
-      'Lacak tiap elemen terpisah: (1) Lingkaran hitam bergerak 1 kotak searah jarum jam: Kiri-Atas → Kanan-Atas → Kanan-Bawah → Kiri-Bawah. (2) Tanda (+) bergerak 1 kotak berlawanan arah jarum jam: Kiri-Bawah → Kanan-Bawah → Kanan-Atas → Kiri-Atas. Jadi kotak ke-4 adalah Gambar A.',
-    tip: 'Pada serial 2 elemen, fokus lacak satu elemen dulu untuk langsung mencoret 3 opsi pengecoh!'
+      'Lacak tiap elemen secara terpisah. Lingkaran hitam bergeser 1 kotak searah jarum jam: kiri-atas, kanan-atas, kanan-bawah, lalu kiri-bawah. Tanda (+) bergeser 1 kotak berlawanan arah jarum jam: kiri-bawah, kanan-bawah, kanan-atas, lalu kiri-atas. Jadi kotak keempat adalah Gambar A.',
+    tip: 'Pada serial dua elemen, ikuti pergerakan satu elemen saja lebih dulu agar bisa langsung mencoret tiga opsi pengecoh.'
   },
   {
     id: 79,
@@ -1141,8 +1141,8 @@ export const TIU_QUESTIONS: QuestionSeed[] = [
     },
     answer: 'C',
     explanation:
-      'Jarum berputar 90° searah jarum jam (12 → 3 → 6 → 9) dan jumlah titik biru bertambah 1 tiap langkah (1 → 2 → 3 → 4). Maka gambar berikutnya adalah jarum ke arah pukul 9 dengan 4 titik biru (Gambar C).',
-    tip: 'Serial kombinasi rotasi + hitung jumlah sangat mudah diselesaikan dalam 10 detik: cek rotasi lalu cek jumlah.'
+      'Jarum berputar 90° searah jarum jam (arah pukul 12, 3, 6, lalu 9), sementara titik biru bertambah 1 tiap langkah (1, 2, 3, lalu 4). Jadi gambar keempat menampilkan jarum ke arah pukul 9 dengan 4 titik biru, yaitu Gambar C.',
+    tip: 'Untuk serial gabungan rotasi dan hitungan jumlah, cek arah putaran jarum dulu, baru cocokkan jumlah titiknya.'
   },
   {
     id: 80,
@@ -1225,7 +1225,7 @@ export const TIU_QUESTIONS: QuestionSeed[] = [
     },
     answer: 'E',
     explanation:
-      'Setiap langkah menghapus tepat satu lingkaran paling kiri: [H-P-H-P-H] → [P-H-P-H] → [H-P-H] → [P-H]. Jadi tersisa 2 lingkaran dengan urutan Putih lalu Hitam (Gambar E).',
-    tip: 'Perhatikan lingkaran paling KANAN selalu tetap Hitam; yang berkurang adalah elemen dari sisi kiri.'
+      'Setiap langkah menghapus satu lingkaran paling kiri: dari H-P-H-P-H menjadi P-H-P-H, lalu H-P-H, dan terakhir P-H. Jadi tersisa 2 lingkaran dengan urutan Putih lalu Hitam, yaitu Gambar E.',
+    tip: 'Perhatikan bahwa lingkaran paling kanan selalu tetap hitam, artinya pengurangan terjadi dari sisi kiri.'
   }
 ];
