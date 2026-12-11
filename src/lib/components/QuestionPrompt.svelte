@@ -10,6 +10,22 @@
   } = $props();
 
   const parsed = $derived(parseQuestionPrompt(question, subtopic));
+
+  // Bacaan bernomor "(1) ... (2) ..." ditampilkan per kalimat agar mudah dibaca.
+  const passage = $derived.by(() => {
+    if (parsed.kind !== 'text') return null;
+    const lines = parsed.text.split(/\\n|\n/).map((l) => l.trim()).filter(Boolean);
+    const idx = lines.findIndex((l) => /^\(1\)\s/.test(l) && /\s\(2\)\s/.test(l));
+    if (idx < 0) return null;
+    return {
+      before: lines.slice(0, idx),
+      items: lines[idx].split(/\s+(?=\(\d\)\s)/).map((t) => ({
+        n: t.match(/^\((\d)\)/)?.[1] ?? '',
+        text: t.replace(/^\(\d\)\s*/, '')
+      })),
+      after: lines.slice(idx + 1)
+    };
+  });
 </script>
 
 {#if parsed.kind === 'formula'}
@@ -60,6 +76,16 @@
     </div>
     <p class="compare-tail">{parsed.tail}</p>
   </div>
+{:else if passage}
+  <div class="passage">
+    {#each passage.before as t}<p class="q-prompt q-intro">{t}</p>{/each}
+    <ol class="passage-list">
+      {#each passage.items as it}
+        <li><span class="passage-no">{it.n}</span><span>{it.text}</span></li>
+      {/each}
+    </ol>
+    {#each passage.after as t}<p class="q-prompt q-ask">{t}</p>{/each}
+  </div>
 {:else}
   <p class="q-prompt">{parsed.text}</p>
 {/if}
@@ -70,6 +96,60 @@
     font-size: 1.02rem;
     line-height: 1.68;
     white-space: pre-line;
+  }
+
+  .passage {
+    margin: 0 0 20px;
+  }
+
+  .passage .q-prompt {
+    margin: 0 0 12px;
+  }
+
+  .q-intro {
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+
+  .q-ask {
+    margin: 14px 0 0 !important;
+    font-weight: 600;
+  }
+
+  .passage-list {
+    list-style: none;
+    margin: 0;
+    padding: 4px 16px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+
+  .passage-list li {
+    display: flex;
+    gap: 12px;
+    padding: 10px 0;
+    line-height: 1.65;
+    font-size: 1rem;
+  }
+
+  .passage-list li + li {
+    border-top: 1px solid var(--border);
+  }
+
+  .passage-no {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    margin-top: 2px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--surface);
+    font-size: 0.78rem;
+    font-weight: 700;
   }
 
   .math-block {
